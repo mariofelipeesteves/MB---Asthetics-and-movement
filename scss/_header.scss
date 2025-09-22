@@ -1,0 +1,31 @@
+.header {
+  background: $primary;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+
+    li {
+      margin: 0 1rem;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+
+      &.active {
+        border-bottom: 2px solid white;
+      }
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

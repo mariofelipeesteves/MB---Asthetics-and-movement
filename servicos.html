@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MB - Serviços</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Logo My Princes">
+    </a>
+    <div class="titulo-navbar">
+      <h1>Asthetics and movement</h1>
+      <p>Beleza que transforma, cuidado que acolhe</p>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="btn-global">Início</a></li>
+        <li><a href="servicos.html" class="btn-global active">Serviços</a></li>
+        <li><a href="contato.html" class="btn-global">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="servicos">
+    <h2>Nossos Serviços</h2>
+
+    <div class="servicos-botoes">
+      <button class="btn-global" onclick="mostrarFotos('pele')">Limpeza de Pele</button>
+      <button class="btn-global" onclick="mostrarFotos('sobrancelha')"> Peelings </button>
+      <button class="btn-global" onclick="mostrarFotos('massagem')">Microagulhamento</button>
+      <button class="btn-global" onclick="mostrarFotos('corpo')">Preenchimento</button>
+      <button class="btn-global" onclick="mostrarFotos('boca')">Botox</button>
+    </div>
+
+    <div id="galeria" class="galeria"></div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Estética My Princes</p>
+  </footer>
+
+  <script>
+    const fotos = {
+      pele: [
+        'img/pele1.jpg',
+        'img/pele2.jpg',
+        'img/pele3.jpg',
+        'img/pele4.jpg'
+      ],
+      sobrancelha: [
+        'img/pee1.jpg',
+        'img/pee2.jpg',
+        'img/pee3.jpg',
+        'img/pee4.jpg'
+      ],
+      massagem: [
+        'img/micro1.jpg',
+        'img/micro2.jpg',
+        'img/micro3.jpg',
+        'img/micro4.jpg'
+      ],
+      corpo: [
+        'img/pre1.jpg',
+        'img/pre2.jpg',
+        'img/pre3.jpg',
+        'img/pre4.jpg'
+      ],
+      boca: [
+        'img/boca1.jpg',
+        'img/boca2.jpg',
+        'img/boca3.jpg',
+        'img/boca4.jpg'
+      ]
+    };
+
+    let ativo = '';
+
+    function mostrarFotos(servico) {
+      const galeria = document.getElementById('galeria');
+      if (ativo === servico) {
+        galeria.innerHTML = '';
+        ativo = '';
+      } else {
+        galeria.innerHTML = fotos[servico]
+          .map(src => `<img src="${src}" alt="${servico}">`)
+          .join('');
+        ativo = servico;
+      }
+    }
+  </script>
+</body>
+</html>
